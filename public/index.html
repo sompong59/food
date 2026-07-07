@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#f97316">
+    <title>FoodGo - Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao+Looped:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍜</text></svg>">
+</head>
+<body class="phone-body">
+    <div class="phone-frame">
+        <!-- App content mounts here -->
+        <div id="app">
+            <div class="app-loader">
+                <div class="loader-emoji">🍜</div>
+                <p>ກຳລັງໂຫຼດ...</p>
+            </div>
+        </div>
+
+        <!-- Bottom nav -->
+        <nav class="bottom-nav" id="bottomNav">
+            <a href="#home" class="nav-tab active" data-tab="home">
+                <i class="fa-solid fa-house"></i>
+                <span>ໜ້າຫຼັກ</span>
+            </a>
+            <a href="#search" class="nav-tab" data-tab="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>ຄົ້ນຫາ</span>
+            </a>
+            <a href="#cart" class="nav-tab cart-tab" data-tab="cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="nav-cart-badge" id="navCartBadge">0</span>
+                <span>ກະຕ່າ</span>
+            </a>
+            <a href="#orders" class="nav-tab" data-tab="orders">
+                <i class="fa-solid fa-receipt"></i>
+                <span>ຄຳສັ່ງ</span>
+            </a>
+            <a href="#profile" class="nav-tab" data-tab="profile">
+                <i class="fa-solid fa-user"></i>
+                <span>ໂປຣໄຟລ໌</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Bottom sheet modal -->
+    <div class="sheet" id="sheet">
+        <div class="sheet-backdrop"></div>
+        <div class="sheet-dialog">
+            <div class="sheet-handle"></div>
+            <div class="sheet-header">
+                <h3 id="sheetTitle">Sheet</h3>
+                <button class="sheet-close" id="sheetClose"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="sheet-body" id="sheetBody"></div>
+            <div class="sheet-footer" id="sheetFooter"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

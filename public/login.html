@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#f97316">
+    <title>FoodGo | ເຂົ້າສູ່ລະບົບ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao+Looped:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍜</text></svg>">
+</head>
+<body class="phone-body login-body">
+    <div class="phone-frame">
+        <div class="login-hero">
+            <div class="login-logo-wrap">
+                <div class="login-emoji">🍜</div>
+                <h1 class="login-brand">FoodGo</h1>
+                <p class="login-tagline">ອາຫານແຊບໆ ສົ່ງເຖິງທ່ານ</p>
+            </div>
+        </div>
+
+        <div class="login-sheet">
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">ເຂົ້າສູ່ລະບົບ</button>
+                <button class="auth-tab" data-tab="register">ສະໝັກໃໝ່</button>
+            </div>
+
+            <!-- Login form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" name="email" required placeholder="ອີເມວ" value="demo@food.com">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" name="password" id="loginPass" required placeholder="ລະຫັດຜ່ານ" value="demo123">
+                    <button type="button" class="input-toggle" data-target="loginPass"><i class="fa-solid fa-eye"></i></button>
+                </div>
+                <button type="submit" class="btn-primary btn-full" id="loginBtn">
+                    <span class="btn-text">ເຂົ້າສູ່ລະບົບ</span>
+                    <span class="btn-loading"><i class="fa-solid fa-spinner fa-spin"></i></span>
+                </button>
+                <div class="alert" id="loginAlert"></div>
+            </form>
+
+            <!-- Register form -->
+            <form id="registerForm" class="auth-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" name="name" required placeholder="ຊື່-ນາມສະກຸນ">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" name="email" required placeholder="ອີເມວ">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" name="phone" placeholder="ເບີໂທ (ຖ້າມີ)">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" name="password" id="regPass" required minlength="6" placeholder="ລະຫັດ (6+ ຕົວ)">
+                    <button type="button" class="input-toggle" data-target="regPass"><i class="fa-solid fa-eye"></i></button>
+                </div>
+                <button type="submit" class="btn-primary btn-full" id="regBtn">
+                    <span class="btn-text">ສະໝັກສະມາຊິກ</span>
+                    <span class="btn-loading"><i class="fa-solid fa-spinner fa-spin"></i></span>
+                </button>
+                <div class="alert" id="regAlert"></div>
+            </form>
+
+            <p class="demo-hint">
+                <i class="fa-solid fa-circle-info"></i>
+                Demo: demo@food.com / demo123
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const $ = s => document.querySelector(s);
+        const $$ = s => document.querySelectorAll(s);
+
+        // Tabs
+        $$('.auth-tab').forEach(t => {
+            t.addEventListener('click', () => {
+                $$('.auth-tab').forEach(x => x.classList.remove('active'));
+                $$('.auth-form').forEach(x => x.classList.remove('active'));
+                t.classList.add('active');
+                $(`#${t.dataset.tab}Form`).classList.add('active');
+            });
+        });
+
+        // Password toggle
+        $$('.input-toggle').forEach(b => {
+            b.addEventListener('click', () => {
+                const inp = document.getElementById(b.dataset.target);
+                inp.type = inp.type === 'password' ? 'text' : 'password';
+                b.querySelector('i').className = inp.type === 'password' ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+            });
+        });
+
+        async function submitAuth(url, form, alertEl, btn) {
+            alertEl.className = 'alert';
+            btn.classList.add('loading');
+            const data = Object.fromEntries(new FormData(form));
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const json = await res.json();
+                if (!res.ok) {
+                    alertEl.className = 'alert error active';
+                    alertEl.textContent = json.error || 'ຜິດພາດ';
+                    btn.classList.remove('loading');
+                    return;
+                }
+                alertEl.className = 'alert success active';
+                alertEl.textContent = 'ສຳເລັດ! ກຳລັງໄປໜ້າຫຼັກ...';
+                setTimeout(() => window.location.href = '/', 700);
+            } catch {
+                alertEl.className = 'alert error active';
+                alertEl.textContent = 'ເກີດຂໍ້ຜິດພາດ';
+                btn.classList.remove('loading');
+            }
+        }
+
+        $('#loginForm').addEventListener('submit', e => {
+            e.preventDefault();
+            submitAuth('/api/auth/login', e.target, $('#loginAlert'), $('#loginBtn'));
+        });
+        $('#registerForm').addEventListener('submit', e => {
+            e.preventDefault();
+            submitAuth('/api/auth/register', e.target, $('#regAlert'), $('#regBtn'));
+        });
+    </script>
+</body>
+</html>
